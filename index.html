@@ -600,17 +600,19 @@ body:not(.light) .foodSubItem.is-open > .foodSubBtn .foodSubArrow{
   white-space:nowrap;
 }
   .footerNote{
-    margin:22px 0 4px;padding:14px 8px 12px;
+    container-type:inline-size;margin:14px 0 0;padding:8px 0 5px;
     border-top:1px solid rgba(92,110,131,.18);
-    color:#536477;line-height:1.75;
+    color:#536477;line-height:1.45;-webkit-text-size-adjust:100%;
   }
   body:not(.light) .footerNote{background:rgba(250,251,253,.94)}
-  .footerNote p{margin:0;text-wrap:pretty}
-  .footerNote .references{
-    margin-top:8px;padding-left:3em;text-indent:-3em;
-    font-size:11.5px;color:var(--muted);
+  .footerNote p{
+    margin:0;font-family:"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+    font-size:min(11.25px,2.7vw);font-size:min(11.25px,2.9cqi);
   }
-  .footerNote span{white-space:nowrap}
+  .footerNote .references{
+    margin-top:4px;color:var(--muted);font-family:Arial,sans-serif;
+    font-size:min(11px,2.65vw);font-size:min(11px,2.84cqi);
+  }
   .actionRow{
   display:grid;
   grid-template-columns:1fr 1fr 1fr;
@@ -2397,8 +2399,8 @@ const insideMenu = e.target.closest(".weekMenu");
   </div>
 </div>
   <footer class="small footerNote">
-    <p>本アプリで提案する食事プランは、カーニボア食・ケトジェニック食を支持する医師・研究者らの著書・学術論文・講演・臨床知見を参考に、<span>独自に設計しています。</span></p>
-    <p class="references">参照：<span>Dr. Anthony Chaffee /</span> <span>Dr. Ken Berry /</span> <span>Dr. Shawn Baker /</span> <span>Dr. Georgia Ede /</span> <span>Dr. Chris Palmer</span></p>
+    <p>提案するプランは、カーニボア食・ケトン食を支持する医師・医学博士らの<br>著書・学術論文・講演・臨床知見に基づき設計しています。</p>
+    <p class="references">主な参照先： Dr. Anthony Chaffee / Dr. Ken Berry / Dr. Shawn Baker / <br>Dr. Benjamin Bikman / Dr. Paul Mason / Dr. Georgia Ede / Dr. Chris Palmer</p>
   </footer>
 </div>
 
