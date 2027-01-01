@@ -9,6 +9,13 @@
 <link rel="apple-touch-icon" href="icon-meat-194.png">
 <script>
 (() => {
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    navigator.serviceWorker.register("./sw.js?v=2", { updateViaCache: "none" })
+      .then(() => navigator.serviceWorker.ready)
+      .then(({ active }) => active.postMessage("cache-assets"))
+      .catch(error => console.warn("Offline registration failed", error));
+  }
+
   document.documentElement.classList.add("planner-booting");
 
   const saved = localStorage.getItem('theme');
